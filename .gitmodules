@@ -1,0 +1,4 @@
+[submodule "qemu"]
+	path = qemu
+	url = git@github.com:Myronul/qemu.git
+	branch = main_thesis_dcmotor
