@@ -1,8 +1,9 @@
 #include<stdint.h>
 
-int main()
+void main()
 {   
-    int a=0;
-    int b=0;
-    return 0;
+    while(1)
+    {
+        
+    }
 }
