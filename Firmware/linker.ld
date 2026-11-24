@@ -61,5 +61,5 @@ SECTIONS
         _ebss = .;
     }>RAM
 
-    PROVIDE(end = .);
+    PROVIDE(end = .); /*for _sbrk heap mgmt*/
 }
