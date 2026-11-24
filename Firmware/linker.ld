@@ -2,7 +2,7 @@ ENTRY(Reset_Handler) /*start simbol for the application for dbg*/
 
 MEMORY
 {
-    FLASH (rx) : ORIGIN = 0x80000000, LENGTH = 1024K
+    FLASH (rx) : ORIGIN = 0x08000000, LENGTH = 1024K
     RAM  (rwx) : ORIGIN = 0x20000000, LENGTH = 128K
 }
 
@@ -60,4 +60,6 @@ SECTIONS
         . = ALIGN(4);
         _ebss = .;
     }>RAM
+
+    PROVIDE(end = .);
 }
