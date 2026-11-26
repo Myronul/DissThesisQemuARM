@@ -1,9 +1,10 @@
 ENTRY(Reset_Handler) /*start simbol for the application for dbg*/
 
+/*TO DO: add executable RAM region!*/
 MEMORY
 {
     FLASH (rx) : ORIGIN = 0x08000000, LENGTH = 1024K
-    RAM  (rwx) : ORIGIN = 0x20000000, LENGTH = 128K
+    RAM  (rwx) : ORIGIN = 0x20000000, LENGTH = 64K
 }
 
 e_stack = ORIGIN(RAM) + LENGTH(RAM);
