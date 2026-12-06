@@ -4,9 +4,31 @@
 .thumb
 @start section definitions and startup code
 
-.section .isr_vector
+@here we use the "a" argument to indicate an allocatable section, so the
+@section will be for sure integrated in the final .elf file
+@the progbits argument indicate that the seciton contains effective data, no jsut
+@reserved space
+.section .isr_vector,"a",%progbits
+.balign 512
 .word e_stack @start for the SP register
 .word Reset_Handler
+.word Default_Handler @NMI
+.word Default_Handler @HardFault
+.word Default_Handler @MemManage
+.word Default_Handler @BusFault
+.word Default_Handler @UsageFault
+.word 0
+.word 0
+.word 0
+.word 0
+.word Default_Handler @SVCall
+.word Default_Handler @DebugMonitor
+.word 0
+.word Default_Handler @PendSV
+.word Default_Handler @SysTick
+.rept 61
+.word Default_Handler @External interrupt
+.endr
 
 .section .text
 .global Reset_Handler
@@ -22,7 +44,8 @@ Reset_Handler:
     loop_copy_data_to_ram:
     cmp r1, r2
     bge end_copy_data_to_ram
-    str r0, [r1]@store the data from flash to RAM
+    ldr r3, [r0] @store the data from flash to RAM
+    str r3, [r1] 
     add r0, r0, #4 @increment the flash address
     add r1, r1, #4 @increment the RAM address
     bal loop_copy_data_to_ram
@@ -43,3 +66,8 @@ Reset_Handler:
     bl main
     loop:
     bal loop
+
+.global Default_Handler
+.thumb_func
+Default_Handler:
+    bal Default_Handler
