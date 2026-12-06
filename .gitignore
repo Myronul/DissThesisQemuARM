@@ -1,3 +1,7 @@
 .vscode/
+#!.vscode/
+.vscode/*
+#!.vscode/launch.json
+#!.vscode/tasks.json
 *.o
 *.elf

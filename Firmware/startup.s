@@ -50,7 +50,6 @@ Reset_Handler:
     add r1, r1, #4 @increment the RAM address
     bal loop_copy_data_to_ram
     end_copy_data_to_ram:
-
     @we need to initialize the bss section to zero
     ldr r1, =_sbss
     ldr r2, =_ebss
@@ -62,7 +61,6 @@ Reset_Handler:
     add r1, r1, #4 @increment the RAM address
     bal loop_zero_bss
     end_zero_bss:
-
     bl main
     loop:
     bal loop
